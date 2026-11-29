@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SLANT — Oversized tees, basic tops, sweatpants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#DCDFE2; --surface:#CBD0D5; --ink:#1B2230; --mute:#566070; --accent:#2B3FE0; --on-accent:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){color-scheme:dark;--bg:#161B24;--surface:#222A37;--ink:#E4E8EC;--mute:#98A2B1;--accent:#7C8BFF;--on-accent:#10131A}
+}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161B24;--surface:#222A37;--ink:#E4E8EC;--mute:#98A2B1;--accent:#7C8BFF;--on-accent:#10131A}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.logo{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;font-style:italic;font-size:1.4rem;letter-spacing:.02em;text-decoration:none}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.bag{border:2px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:700;padding:6px 14px;cursor:pointer;transform:skewX(-8deg)}
+.bag span{display:inline-block;transform:skewX(8deg)}
+.hero{padding:clamp(28px,6vw,70px) clamp(18px,4vw,40px) clamp(40px,7vw,90px)}
+.mark{font-family:Archivo,sans-serif;font-weight:900;font-stretch:125%;font-style:italic;font-size:clamp(4.2rem,22vw,17rem);line-height:.82;letter-spacing:-.02em;margin:0;transform:skewX(-10deg);transform-origin:left bottom;animation:settle 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes settle{from{transform:skewX(-34deg) translateX(-8%);opacity:0}to{transform:skewX(-10deg);opacity:1}}
+.hero-row{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-top:clamp(24px,4vw,44px)}
+.hero p{margin:0;max-width:34ch;font-size:1.2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:14px 28px;transform:skewX(-8deg);border:0;font-family:inherit;font-size:1rem;cursor:pointer}
+.btn>span{display:inline-block;transform:skewX(8deg)}
+.strip{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:12px 0;font-family:Archivo,sans-serif;font-weight:800;font-stretch:110%;font-style:italic}
+.strip div{display:inline-block;padding-left:100%;animation:scroll 28s linear infinite}
+@keyframes scroll{to{transform:translateX(-100%)}}
+section{padding:clamp(48px,8vw,100px) 0}
+h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:115%;font-style:italic;font-size:clamp(2rem,6vw,3.6rem);line-height:1;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 36px;max-width:50ch}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.filters button{font:inherit;font-weight:500;background:none;color:var(--ink);border:2px solid var(--ink);padding:6px 16px;cursor:pointer;transform:skewX(-8deg)}
+.filters button span{display:inline-block;transform:skewX(8deg)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(16px,2.5vw,28px)}
+.card{display:flex;flex-direction:column}
+.pic{background:var(--surface);aspect-ratio:4/5;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 94%,0 100%)}
+.pic svg{width:74%;height:auto;fill:var(--c);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-weight:700}
+.meta small{display:block;font-weight:400;color:var(--mute)}
+.add{margin-top:10px;font:inherit;font-weight:700;background:none;color:var(--ink);border:2px solid var(--ink);padding:9px;cursor:pointer}
+.add:hover{background:var(--ink);color:var(--bg)}
+.add.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.about{background:var(--surface);clip-path:polygon(0 4%,100% 0,100% 96%,0 100%);padding:clamp(70px,10vw,130px) 0}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:30px}
+.about h3{margin:0 0 6px;font-family:Archivo,sans-serif;font-weight:800;font-stretch:110%;font-size:1.2rem}
+.about p{margin:0;color:var(--mute)}
+.about p.big{font-size:clamp(1.3rem,3vw,1.9rem);max-width:30ch;line-height:1.3;margin:0;color:var(--ink)}
+.signup form{display:flex;flex-wrap:wrap;gap:12px;max-width:520px}
+.signup input{flex:1 1 240px;font:inherit;padding:13px 14px;border:2px solid var(--ink);background:transparent;color:var(--ink)}
+.signup input::placeholder{color:var(--mute)}
+.note{min-height:1.6em;margin:12px 0 0;font-weight:500}
+footer{padding:36px 0 48px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+.side{position:fixed;top:0;left:0;bottom:0;width:230px;background:var(--surface);padding:calc(24px + env(safe-area-inset-top,0px)) 26px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:4px;z-index:20;transform:translateX(-100%);transition:transform .25s ease;overflow-y:auto}
+.side.open{transform:none}
+.side a{display:block;text-decoration:none;font-weight:500;padding:9px 0;font-size:1.05rem}
+.side a:not(.logo):hover{text-decoration:underline;text-underline-offset:4px}
+.side .logo{font-size:1.9rem;margin-bottom:22px;padding:0}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15;display:none}
+.scrim.show{display:block}
+@media (min-width:900px){.side{transform:none}body{padding-left:230px}.menu-btn{display:none}header .logo{display:none}.scrim,.scrim.show{display:none}}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
+@media (prefers-reduced-motion:reduce){.mark{animation:none}.strip div{animation:none;padding-left:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tee" viewBox="0 0 120 120"><path d="M34 14 L52 10 Q60 20 68 10 L86 14 L112 40 L98 54 L90 46 V108 H30 V46 L22 54 L8 40 Z"/></symbol>
+  <symbol id="top" viewBox="0 0 120 120"><path d="M38 24 L52 20 Q60 30 68 20 L82 24 L102 48 L90 58 L84 50 V94 H36 V50 L30 58 L18 48 Z"/></symbol>
+  <symbol id="pants" viewBox="0 0 120 120"><path d="M36 10 H84 L92 108 H66 L60 46 L54 108 H28 Z"/></symbol>
+</svg>
+
+<aside class="side" id="side" aria-label="Menu">
+  <a class="logo" href="#top">SLANT</a>
+  <a href="#shop" data-f="all">All products</a>
+  <a href="#shop" data-f="tee">Tees</a>
+  <a href="#shop" data-f="top">Tops</a>
+  <a href="#shop" data-f="pants">Sweatpants</a>
+  <a href="#about">About</a>
+  <a href="#list">Drop list</a>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<header>
+  <div class="wrap">
+    <button class="bag menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="side"><span>Menu</span></button>
+    <a class="logo" href="#top">SLANT</a>
+    <nav aria-label="Bag" style="margin-left:auto">
+      <button class="bag" id="bag" aria-label="Bag, 0 items"><span>Bag (<b id="count">0</b>)</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1 class="mark">SLANT</h1>
+    <div class="hero-row">
+      <p>Oversized tees, basic tops and sweatpants. Cut a little off-straight, made for every day.</p>
+      <a class="btn" href="#shop"><span>Shop the first drop</span></a>
+    </div>
+  </div>
+
+  <div class="strip" aria-hidden="true"><div>Oversized tees &nbsp;/&nbsp; Basic tops &nbsp;/&nbsp; Sweatpants &nbsp;/&nbsp; Heavy cotton &nbsp;/&nbsp; Relaxed fit &nbsp;/&nbsp; Oversized tees &nbsp;/&nbsp; Basic tops &nbsp;/&nbsp; Sweatpants &nbsp;/&nbsp; Heavy cotton &nbsp;/&nbsp; Relaxed fit</div></div>
+
+  <section id="shop">
+    <div class="wrap">
+      <h2>The first drop</h2>
+      <p class="sub">Six pieces in three colors. Everything is unisex and sized to sit loose.</p>
+      <div class="filters" role="group" aria-label="Filter products">
+        <button aria-pressed="true" data-f="all"><span>All</span></button>
+        <button aria-pressed="false" data-f="tee"><span>Tees</span></button>
+        <button aria-pressed="false" data-f="top"><span>Tops</span></button>
+        <button aria-pressed="false" data-f="pants"><span>Sweatpants</span></button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2>Why SLANT</h2>
+      <p class="big">Clothes that sit a little off-center and feel like yours from the first wear.</p>
+      <div class="cols">
+        <div><h3>Heavy cotton</h3><p>Thick jersey and brushed fleece that hold their shape wash after wash.</p></div>
+        <div><h3>Oversized by design</h3><p>Dropped shoulders and a long body. Size down if you want it closer.</p></div>
+        <div><h3>Small runs</h3><p>We make limited batches, so each drop is gone when it is gone.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="signup" id="list">
+    <div class="wrap">
+      <h2>Get the drop list</h2>
+      <p class="sub">Be first to know when new pieces land.</p>
+      <form id="form" novalidate>
+        <input type="email" id="email" placeholder="Your email" aria-label="Email address" autocomplete="email" required>
+        <button class="btn" type="submit"><span>Join the list</span></button>
+      </form>
+      <p class="note" id="note" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 SLANT. All rights reserved.</span>
+    <span><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+const products=[
+  {n:"Oversized Tee",t:"tee",c:"#1B2230",p:34,d:"Ink, 240 gsm"},
+  {n:"Oversized Tee",t:"tee",c:"#F1F1EE",p:34,d:"Chalk, 240 gsm"},
+  {n:"Basic Top",t:"top",c:"#2B3FE0",p:38,d:"Cobalt, 200 gsm"},
+  {n:"Basic Top",t:"top",c:"#8D96A3",p:26,d:"Slate, 200 gsm"},
+  {n:"Sweatpants",t:"pants",c:"#1B2230",p:52,d:"Ink, brushed fleece"},
+  {n:"Sweatpants",t:"pants",c:"#B8BEC6",p:52,d:"Fog, brushed fleece"}
+];
+const grid=document.getElementById("grid"),countEl=document.getElementById("count"),bag=document.getElementById("bag");
+let count=0;
+function render(f){
+  grid.innerHTML="";
+  products.filter(x=>f==="all"||x.t===f).forEach(x=>{
+    const el=document.createElement("article");el.className="card";
+    el.innerHTML='<div class="pic" style="--c:'+x.c+'"><svg viewBox="0 0 120 120" role="img" aria-label="'+x.n+', '+x.d+'"><use href="#'+x.t+'"/></svg></div>'+
+      '<div class="meta"><div>'+x.n+'<small>'+x.d+'</small></div><div>$'+x.p+'</div></div>'+
+      '<button class="add">Add to bag</button>';
+    const b=el.querySelector(".add");
+    b.addEventListener("click",()=>{count++;countEl.textContent=count;bag.setAttribute("aria-label","Bag, "+count+" items");
+      b.textContent="Added";b.classList.add("done");setTimeout(()=>{b.textContent="Add to bag";b.classList.remove("done")},1400)});
+    grid.appendChild(el);
+  });
+}
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filters button").forEach(o=>o.setAttribute("aria-pressed","false"));
+  b.setAttribute("aria-pressed","true");render(b.dataset.f);
+}));
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=document.getElementById("email").value.trim(),n=document.getElementById("note");
+  if(!/^\S+@\S+\.\S+$/.test(v)){n.textContent="Enter a valid email address, like name@example.com.";return}
+  n.textContent="You’re on the list. We’ll email you before the next drop.";e.target.reset();
+});
+const side=document.getElementById("side"),scrim=document.getElementById("scrim"),menuBtn=document.getElementById("menuBtn");
+function setMenu(o){side.classList.toggle("open",o);scrim.classList.toggle("show",o);menuBtn.setAttribute("aria-expanded",o);menuBtn.setAttribute("aria-label",o?"Close menu":"Open menu")}
+menuBtn.addEventListener("click",()=>setMenu(!side.classList.contains("open")));
+scrim.addEventListener("click",()=>setMenu(false));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+side.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  if(a.dataset.f){const b=document.querySelector('.filters button[data-f="'+a.dataset.f+'"]');if(b)b.click()}
+  setMenu(false);
+}));
+render("all");
+</script>
+</body>
+</html>
